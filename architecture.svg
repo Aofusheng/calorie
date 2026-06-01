@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" font-family="Microsoft YaHei, sans-serif">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6" />
+      <stop offset="100%" style="stop-color:#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="apiGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b" />
+      <stop offset="100%" style="stop-color:#f97316" />
+    </linearGradient>
+    <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981" />
+      <stop offset="100%" style="stop-color:#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- 标题 -->
+  <text x="350" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e293b">卡路里向导平台 - 功能模块架构图</text>
+
+  <!-- ===== 前端展示层 ===== -->
+  <rect x="20" y="40" width="660" height="120" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="40" y="62" font-size="13" font-weight="bold" fill="#3b82f6">前端展示层</text>
+
+  <!-- PC端 -->
+  <rect x="40" y="72" width="300" height="75" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1" />
+  <text x="60" y="94" font-size="11" font-weight="bold" fill="#1e293b">🖥 PC 端（端口 5173）</text>
+  <text x="60" y="112" font-size="10" fill="#64748b">Vue 3 + Element Plus + ECharts</text>
+  <text x="60" y="128" font-size="10" fill="#64748b">侧边栏导航 · 桌面级交互 · 趋势折线图</text>
+  <text x="60" y="142" font-size="10" fill="#64748b">适配 Chrome / Edge 等主流浏览器</text>
+
+  <!-- 移动端 -->
+  <rect x="360" y="72" width="300" height="75" rx="6" fill="#fff" stroke="#93c5fd" stroke-width="1" />
+  <text x="380" y="94" font-size="11" font-weight="bold" fill="#1e293b">📱 移动端（端口 5174）</text>
+  <text x="380" y="112" font-size="10" fill="#64748b">Vue 3 + Vant UI</text>
+  <text x="380" y="128" font-size="10" fill="#64748b">底部 Tab 导航 · 移动端适配</text>
+  <text x="380" y="142" font-size="10" fill="#64748b">适配 iOS Safari / Android Chrome</text>
+
+  <!-- 箭头：前端 → API -->
+  <line x1="350" y1="160" x2="350" y2="185" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowGray)" />
+
+  <!-- ===== API通信层 ===== -->
+  <rect x="20" y="185" width="660" height="60" rx="8" fill="url(#apiGrad)" />
+  <text x="350" y="210" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">API 通信层</text>
+  <text x="350" y="230" text-anchor="middle" font-size="10" fill="#fff">RESTful JSON API · JWT 令牌认证 · Axios 封装 · Vite Proxy / Nginx 反向代理</text>
+
+  <!-- 箭头：API → 后端 -->
+  <line x1="350" y1="245" x2="350" y2="270" stroke="#94a3b8" stroke-width="1.5" />
+
+  <!-- ===== 后端服务层 ===== -->
+  <rect x="20" y="270" width="660" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="40" y="292" font-size="13" font-weight="bold" fill="#1e293b">后端服务层（Go 1.22 + Gin + GORM · :8080）</text>
+
+  <!-- 6个模块卡片 -->
+  <rect x="35" y="302" width="100" height="55" rx="5" fill="#3b82f6" />
+  <text x="85" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">用户中心</text>
+  <text x="85" y="340" text-anchor="middle" font-size="9" fill="#dbeafe">健康档案/目标/标签</text>
+
+  <rect x="143" y="302" width="100" height="55" rx="5" fill="#10b981" />
+  <text x="193" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">饮食记录</text>
+  <text x="193" y="340" text-anchor="middle" font-size="9" fill="#d1fae5">食物库搜索/录入</text>
+
+  <rect x="251" y="302" width="100" height="55" rx="5" fill="#8b5cf6" />
+  <text x="301" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">营养分析</text>
+  <text x="301" y="340" text-anchor="middle" font-size="9" fill="#ede9fe">概览/评分/趋势</text>
+
+  <rect x="359" y="302" width="100" height="55" rx="5" fill="#f59e0b" />
+  <text x="409" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">智能推荐</text>
+  <text x="409" y="340" text-anchor="middle" font-size="9" fill="#fef3c7">食谱/替换/清单</text>
+
+  <rect x="467" y="302" width="100" height="55" rx="5" fill="#ef4444" />
+  <text x="517" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">健康预警</text>
+  <text x="517" y="340" text-anchor="middle" font-size="9" fill="#fecaca">钠/脂/碳/蛋白检查</text>
+
+  <rect x="575" y="302" width="90" height="55" rx="5" fill="#64748b" />
+  <text x="620" y="324" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">后台管理</text>
+  <text x="620" y="340" text-anchor="middle" font-size="9" fill="#e2e8f0">食物/分类/统计</text>
+
+  <!-- 箭头：后端 → 数据库 -->
+  <line x1="350" y1="420" x2="350" y2="445" stroke="#94a3b8" stroke-width="1.5" />
+
+  <!-- ===== 数据库层 ===== -->
+  <rect x="20" y="445" width="660" height="55" rx="8" fill="url(#dbGrad)" />
+  <text x="350" y="470" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">MySQL 5.7 数据库</text>
+  <text x="350" y="488" text-anchor="middle" font-size="10" fill="#d1fae5">23 张业务表 · 1725 种食物数据 · 501 种推荐食材</text>
+</svg>
